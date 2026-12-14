@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accordion variables and modes</title>
+<meta name="claude:search" content="An interactive explainer showing how one accordion component can switch between viewport, experience and brand themes using Figma variable collections and modes. Toggle the modes in a Figma-style panel and watch the live preview and the variable tables update. Includes how aliases resolve across collections, which properties stay variants, and setup steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#2b2840,#e7e8ee);--mute:light-dark(#5f6275,#a3a7b8);--line:light-dark(#e3e5ec,#2a303d);--card:light-dark(#f5f7fb,#171c27);--blue:light-dark(#0b48a3,#7fa8ff);--acc:light-dark(#fff1c2,#4a3d0f);--accink:light-dark(#6b4e00,#ffd970)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px}
+p{margin:0 0 12px;max-width:70ch}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+code{font:500 13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:light-dark(#fff,#0c1220);padding:40px 0 34px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin-bottom:12px}
+header p{font-size:18px;opacity:.92;margin:0}
+</style>
+<header><div class="wrap">
+<h1>One accordion, three switches</h1>
+<p>Viewport, Experience and OpCo are separate variable collections. Each one is a switch you set on the frame, and the component itself carries only functional variants.</p>
+</div></header>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:28px 0 40px}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
+.canvas{background:light-dark(#e9ebf0,#0b0e14);border-radius:14px;padding:18px;overflow:hidden}
+.flabel{font:600 12px/1 "Public Sans",sans-serif;color:var(--mute);margin:0 0 8px}
+.flabel b{color:#8a5cf6}
+.stage{width:100%}
+.frame{background:var(--sec);transform-origin:top left;padding:var(--fpad);font-family:"Public Sans",sans-serif;color:var(--text);outline:2px solid #8a5cf6}
+.frame h3{font-size:var(--gsize);font-weight:800;color:var(--text);margin:0 0 var(--stack)}
+.list{display:grid;gap:var(--gap)}
+.item{background:var(--ibg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s}
+.item.open{background:var(--ibgo);box-shadow:var(--shadow)}
+.hd{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:var(--insety) var(--inset);cursor:pointer;font-size:var(--tsize);font-weight:700;color:var(--tcolor);line-height:1.25}
+.hd:focus-visible{outline:3px solid var(--icon);outline-offset:-3px}
+.ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--icon);position:relative}
+.ic::before,.ic::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+.ic::after{transform:translate(-50%,-50%) rotate(90deg)}.open .ic::after{display:none}
+.pn{display:none;background:var(--panel);padding:var(--insety) var(--inset);font-size:var(--bsize);line-height:1.55;color:var(--body)}
+.open .pn{display:block}.pn p{margin:0 0 10px;max-width:none}.pn p:last-child{margin:0}
+.tag{display:inline-block;background:var(--subtle);color:var(--text);font-size:.82em;padding:3px 12px;border-radius:99px;margin-bottom:10px}
+.pn a{color:var(--icon);font-weight:700;text-decoration:none}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start}
+.side h3{font-size:13px;font-weight:700;margin:0 0 4px}
+.side .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.grp{margin-bottom:16px}.grp>span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:6px}
+.grp>span i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.seg{display:flex;background:light-dark(#e4e7ee,#0f131b);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:40px;border:0;background:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hr{border-top:1px solid var(--line);margin:16px 0 12px;padding-top:12px;font-size:12px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<div class="wrap play">
+  <div class="canvas">
+    <p class="flabel" id="flabel"></p>
+    <div class="stage" id="stage"><div class="frame" id="frame"></div></div>
+  </div>
+  <aside class="side" aria-label="Variable modes panel">
+    <h3>Appearance → Variable modes</h3>
+    <p class="sub">What a designer sets on the page or top frame in Figma. Everything inside inherits it.</p>
+    <div class="grp"><span><i style="background:#0ea5a5"></i>Viewport</span><div class="seg" data-k="vp"></div></div>
+    <div class="grp"><span><i style="background:#8a5cf6"></i>Experience</span><div class="seg" data-k="ex"></div></div>
+    <div class="grp"><span><i style="background:#e0662b"></i>Brand (OpCo)</span><div class="seg" data-k="op"></div></div>
+    <div class="hr">Component properties (set per instance)</div>
+    <div class="grp"><span>Background</span><div class="seg" data-k="bg"></div></div>
+    <p class="note">Click an accordion header to toggle State. Brand colors are placeholders; swap in the real OpCo values.</p>
+  </aside>
+</div>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.coll{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.coll h3{font-size:15px;font-weight:700;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.coll h3 small{font-weight:500;color:var(--mute);font-size:12px}
+.coll table{width:100%;border-collapse:collapse;font-size:13px}
+.coll th,.coll td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.coll th{font-weight:600;color:var(--mute);font-size:12px}
+.coll tr:last-child td{border-bottom:0}
+.coll .on{background:var(--acc);color:var(--accink)}
+.coll th.on{color:var(--accink)}
+.al{display:inline-block;border-radius:6px;padding:1px 6px;font:500 12px/1.5 ui-monospace,Menlo,monospace;background:light-dark(#efe9ff,#2b2342);color:light-dark(#5b35c9,#c7b6ff)}
+.al.vp{background:light-dark(#dff5f5,#12312f);color:light-dark(#0b6d6d,#7fe0dc)}
+.al.br{background:light-dark(#fdebe1,#3a2216);color:light-dark(#a6461a,#ffb48c)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.15)}
+.res{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.on .res{color:inherit;opacity:.8}
+</style>
+<section><div class="wrap">
+<h2>The four collections behind it</h2>
+<p>The highlighted column is the active mode. Experience doesn't store raw values. It <strong>aliases</strong> into Viewport and Brand, which is how three axes combine without a collection of 18 modes.</p>
+<div class="cols" id="cols"></div>
+</div></section>
+
+<style>
+.chain{display:grid;gap:14px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row b{font-size:14px;width:100%;margin-bottom:2px}
+.step{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mute)}
+.step code{color:var(--ink);font-size:13px}
+.arr{color:var(--mute);font-size:18px}
+.fin{font-weight:800;font-size:16px;color:var(--ink)}
+</style>
+<section><div class="wrap">
+<h2>How one value resolves</h2>
+<p>Follow a property from the component layer down to the raw value. Change a mode above, and only the step owned by that collection changes.</p>
+<div class="chain" id="chain"></div>
+</div></section>
+
+<style>
+.math{display:grid;gap:14px;margin:20px 0 26px}
+.bar{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr)}}
+.bar span{font-size:14px;font-weight:600}
+.track{background:var(--card);border-radius:8px;overflow:hidden}
+.fill{height:38px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:18px;font-size:15px}.box li{margin:4px 0}
+</style>
+<section><div class="wrap">
+<h2>Variants shrink from 72 to 4</h2>
+<p>The rule for the audit: if a property changes <em>where</em> the component lives, it's a mode. If it changes <em>what this instance</em> is doing, it stays a variant.</p>
+<div class="math">
+  <div class="bar"><span>Variants for everything</span><div class="track"><div class="fill" style="width:100%;background:#b4473a">3 OpCo × 2 Exp × 3 Viewport × 2 State × 2 BG = 72</div></div></div>
+  <div class="bar"><span>Modes + variants</span><div class="track"><div class="fill" style="width:9%;min-width:190px;background:#0b48a3">2 State × 2 BG = 4</div></div></div>
+</div>
+<div class="split">
+  <div class="box"><h3>Becomes a mode (set on the frame)</h3><ul><li>OpCo → Brand collection</li><li>Public vs. account → Experience collection</li><li>Mobile, tablet, desktop → Viewport collection</li></ul></div>
+  <div class="box"><h3>Stays on the component</h3><ul><li><strong>State:</strong> Collapsed, Expanded (on Accordion item)</li><li><strong>Background:</strong> White, Gray (on Accordion group)</li><li><strong>Group title:</strong> boolean show/hide</li><li><strong>Items:</strong> 2–8, built as nested instances</li></ul></div>
+</div>
+</div></section>
+
+<style>
+ol.steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0c1220);display:grid;place-items:center;font-weight:800;font-size:14px}
+ol.steps strong{display:block}
+ol.steps p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tip{margin-top:26px;background:var(--acc);color:var(--accink);border-radius:12px;padding:16px 18px;font-size:15px}
+.tip p{max-width:none;margin:0}
+</style>
+<section><div class="wrap">
+<h2>Setting it up in Figma</h2>
+<ol class="steps">
+<li><div><strong>Create four collections in the Foundations + Components file</strong><p>Primitives (one mode, hidden from publishing), Brand (PA, KY, RI), Viewport (Mobile, Tablet, Desktop), Experience (Public, Account).</p></div></li>
+<li><div><strong>Point Experience at the other collections, not at raw values</strong><p>For example, <code>accordion/title/size</code> aliases to <code>type/heading-md</code> in Public and <code>type/heading-lg</code> in Account. Viewport decides the pixel value.</p></div></li>
+<li><div><strong>Bind every layer property to a semantic variable</strong><p>Fill, stroke, radius, padding, gap, font size and line height. Never bind a component directly to a primitive.</p></div></li>
+<li><div><strong>Rebuild with functional variants only</strong><p>Accordion item: State. Accordion group: Background, Show group title, nested items. Match names and props to Kevin's code component.</p></div></li>
+<li><div><strong>Designers set modes once per page or frame</strong><p>In the Appearance section, apply a mode for each collection. Nested frames and instances inherit it unless they're overridden.</p></div></li>
+<li><div><strong>Still draw the frame at the right width</strong><p>The Viewport mode changes token values but doesn't resize anything. A mobile screen is a 375 px frame set to Viewport: Mobile.</p></div></li>
+</ol>
+<div class="tip"><p><strong>Code mapping for Kevin:</strong> Brand → a <code>data-opco</code> theme attribute, Experience → a <code>data-experience</code> attribute, Viewport → media queries at your breakpoints. Each Figma collection becomes one layer of CSS custom properties. Also check your plan's modes-per-collection limit: keeping the axes in separate collections keeps each one small.</p></div>
+</div></section>
+
+<script>
+{
+const VP=['Mobile','Tablet','Desktop'],EX=['Public','Account'],OP=['PA','KY','RI'],BG=['White','Gray'];
+const W=[375,768,1120];
+const st={vp:2,ex:1,op:0,bg:0,open:[false,true,false]};
+const prim={'neutral/0':'#ffffff','neutral/50':'#f4f5f8','neutral/200':'#e3e5ec','neutral/700':'#4a4760','neutral/900':'#3b3651','radius/12':'12px','radius/16':'16px','shadow/none':'none','shadow/md':'0 6px 24px rgba(40,40,80,.12)','transparent':'transparent'};
+const brand=[
+ ['brand/primary',['#0b48a3','#00658f','#00796b']],
+ ['surface/subtle',['#eef3f9','#e8f2f7','#e6f3f1']],
+ ['text/strong',['#3b3651','#33394a','#2f3b3a']],
+];
+const vpT=[
+ ['type/display',[28,34,40]],
+ ['type/heading-lg',[19,21,22]],
+ ['type/heading-md',[17,19,20]],
+ ['type/body-lg',[16,17,18]],
+ ['type/body-md',[15,15,16]],
+ ['space/inset-lg',[20,32,64]],
+ ['space/inset-md',[16,20,24]],
+ ['space/inset-y',[14,18,22]],
+ ['space/stack-md',[12,16,20]],
+ ['space/stack-sm',[8,10,12]],
+ ['space/page',[16,32,48]],
+];
+const exT=[
+ ['accordion/group-title/size',['type/display','type/heading-lg']],
+ ['accordion/title/size',['type/heading-md','type/heading-lg']],
+ ['accordion/title/color',['text/strong','brand/primary']],
+ ['accordion/body/size',['type/body-lg','type/body-md']],
+ ['accordion/inset-x',['space/inset-lg','space/inset-md']],
+ ['accordion/item/gap',['space/stack-sm','space/stack-md']],
+ ['accordion/item/bg',['transparent','neutral/0']],
+ ['accordion/item/border',['transparent','neutral/200']],
+ ['accordion/item/radius',['radius/16','radius/16']],
+ ['accordion/item/shadow-open',['shadow/md','shadow/none']],
+ ['accordion/panel/bg',['surface/subtle','neutral/0']],
+];
+const B=Object.fromEntries(brand),V=Object.fromEntries(vpT),E=Object.fromEntries(exT);
+const kind=n=>V[n]?'vp':B[n]?'br':E[n]?'ex':'pr';
+const res=n=>V[n]?V[n][st.vp]+'px':B[n]?B[n][st.op]:E[n]?res(E[n][st.ex]):prim[n];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const isCol=v=>/^#|^transparent/.test(v);
+const items=[
+ {t:'Billing management options',b:'<p>Choose paperless billing, set a due date that works for you, or enroll in budget billing to keep monthly amounts predictable.</p>'},
+ {t:'Flexible payment options',b:'<span class="tag">A little more time</span><p><strong>14-Day Payment Extension</strong></p><p>Need a little more time? You may be eligible to extend your due date by 14 days and avoid late payment fees.</p><p><a href="#" onclick="return false">Request a 14-Day Extension ›</a></p>'},
+ {t:'What happens if I miss a payment?',b:'<p>Contact us before your due date and we can walk through the options available on your account.</p>'},
+];
+const segs=document.querySelectorAll('.seg');
+const lists={vp:VP,ex:EX,op:OP,bg:BG};
+segs.forEach(s=>{const k=s.dataset.k;s.innerHTML=lists[k].map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${st[k]===i}">${m}</button>`).join('');
+ s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=+b.dataset.i;draw()})});
+const frame=document.getElementById('frame'),stage=document.getElementById('stage');
+frame.addEventListener('click',e=>{const h=e.target.closest('.hd');if(!h)return;const i=+h.dataset.i;st.open[i]=!st.open[i];draw()});
+function fit(){const w=W[st.vp],sc=Math.min(1,stage.clientWidth/w);frame.style.width=w+'px';frame.style.transform=`scale(${sc})`;stage.style.height=frame.offsetHeight*sc+'px'}
+function draw(){
+ segs.forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===st[s.dataset.k])));
+ const f=frame.style,set=(k,v)=>f.setProperty(k,v);
+ set('--gsize',res('accordion/group-title/size'));set('--tsize',res('accordion/title/size'));set('--tcolor',res('accordion/title/color'));
+ set('--bsize',res('accordion/body/size'));set('--inset',res('accordion/inset-x'));set('--insety',res('space/inset-y'));set('--gap',res('accordion/item/gap'));
+ set('--ibg',res('accordion/item/bg'));set('--ibgo','#ffffff');set('--border',res('accordion/item/border'));set('--radius',res('accordion/item/radius'));
+ set('--shadow',res('accordion/item/shadow-open'));set('--panel',res('accordion/panel/bg'));set('--icon',res('brand/primary'));set('--subtle',res('surface/subtle'));
+ set('--text',res('text/strong'));set('--body','#4a4760');set('--stack',res('space/stack-md'));set('--fpad',res('space/page'));
+ set('--sec',st.bg?'#f4f5f8':'#ffffff');
+ frame.innerHTML=`<h3>${st.ex?'Payment help':'Collapsible group title'}</h3><div class="list">`+items.map((it,i)=>`<div class="item${st.open[i]?' open':''}"><button class="hd" type="button" data-i="${i}" aria-expanded="${st.open[i]}">${it.t}<span class="ic" aria-hidden="true"></span></button><div class="pn">${it.b}</div></div>`).join('')+'</div>';
+ document.getElementById('flabel').innerHTML=`Frame · <b>${EX[st.ex]} / ${VP[st.vp]} / ${OP[st.op]}</b> · ${W[st.vp]} px · Background: ${BG[st.bg]}`;
+ fit();tables();chain();
+}
+function cell(v,on){const k=kind(v);if(k==='pr'||typeof v==='number')return v+(typeof v==='number'?'':'');
+ const r=res(v);return `<span class="al ${k}">${esc(v)}</span><span class="res">${isCol(r)?`<i class="sw" style="background:${r}"></i>`:''}${esc(r)}</span>`}
+function tbl(title,sub,modes,cur,rows,fmt){return `<div class="coll"><h3>${title}<small>${sub}</small></h3><div class="scroll"><table><thead><tr><th>Variable</th>${modes.map((m,i)=>`<th class="${i===cur?'on':''}">${m}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,v])=>`<tr><td><code>${esc(n)}</code></td>${v.map((x,i)=>`<td class="${i===cur?'on':''}">${fmt(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+function tables(){
+ const sw=x=>`<i class="sw" style="background:${x}"></i>${x}`;
+ const ex=x=>{const k=kind(x);let r;const sv={vp:st.vp,op:st.op};r=V[x]?V[x][st.vp]+'px':B[x]?B[x][st.op]:prim[x];return `<span class="al ${k==='vp'?'vp':k==='br'?'br':''}">${esc(x)}</span><span class="res">${isCol(r)?`<i class="sw" style="background:${r}"></i>`:''}${esc(r)}</span>`};
+ document.getElementById('cols').innerHTML=
+  tbl('Experience','aliases only',EX,st.ex,exT,ex)+
+  tbl('Viewport','sizes + spacing',VP,st.vp,vpT,x=>x+'px')+
+  tbl('Brand','OpCo color roles',OP,st.op,brand,sw)+
+  tbl('Primitives','1 mode · not published',['Value'],0,Object.entries(prim).map(([k,v])=>[k,[v]]),x=>isCol(x)?sw(x):esc(x));
+}
+function chain(){
+ const rows=[['Item title · font size','accordion/title/size'],['Item title · color','accordion/title/color'],['Open panel · background','accordion/panel/bg'],['Item · horizontal padding','accordion/inset-x']];
+ const own={vp:'Viewport: '+VP[st.vp],br:'Brand: '+OP[st.op],pr:'Primitive'};
+ document.getElementById('chain').innerHTML=rows.map(([lab,n])=>{const a=E[n][st.ex],k=kind(a),r=res(n);
+  return `<div class="row"><b>${lab}</b><span class="step">Component binds<code>${n}</code></span><span class="arr">→</span><span class="step">Experience: ${EX[st.ex]}<code>${a}</code></span><span class="arr">→</span><span class="step">${own[k]}<span class="fin">${isCol(r)?`<i class="sw" style="background:${r}"></i>`:''}${esc(r)}</span></span></div>`}).join('');
+}
+const ro=new ResizeObserver(fit);ro.observe(stage);
+draw();
+}
+</script>
+</body>
+</html>
