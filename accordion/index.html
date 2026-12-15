@@ -6,12 +6,15 @@
 <title>Accordion variables and modes</title>
 <meta name="description" content="Proposed use of Figma variables and modes for the Nexus accordion component.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141c);--ink:light-dark(#2b2840,#e7e8ee);--mute:light-dark(#5f6275,#a3a7b8);--line:light-dark(#e3e5ec,#2a303d);--card:light-dark(#f5f7fb,#171c27);--blue:light-dark(#0b48a3,#7fa8ff);--acc:light-dark(#fff1c2,#4a3d0f);--accink:light-dark(#6b4e00,#ffd970)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Manrope",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px}
 p{margin:0 0 12px;max-width:70ch}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 section{padding:48px 0;border-top:1px solid var(--line)}
@@ -38,10 +41,10 @@ header p{font-size:18px;opacity:.92;margin:0}
 .play{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:28px 0 40px}
 @media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
 .canvas{background:light-dark(#e9ebf0,#0b0e14);border-radius:14px;padding:18px;overflow:hidden}
-.flabel{font:600 12px/1 "Public Sans",sans-serif;color:var(--mute);margin:0 0 8px}
+.flabel{font:600 12px/1 "Manrope",sans-serif;color:var(--mute);margin:0 0 8px}
 .flabel b{color:#8a5cf6}
 .stage{width:100%}
-.frame{background:var(--sec);transform-origin:top left;padding:var(--fpad);font-family:"Public Sans",sans-serif;color:var(--text);outline:2px solid #8a5cf6}
+.frame{background:var(--sec);transform-origin:top left;padding:var(--fpad);font-family:"Manrope",sans-serif;color:var(--text);outline:2px solid #8a5cf6}
 .frame h3{font-size:var(--gsize);font-weight:800;color:var(--text);margin:0 0 var(--stack)}
 .list{display:grid;gap:var(--gap)}
 .item{background:var(--ibg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:box-shadow .2s}
@@ -175,7 +178,7 @@ const W=[375,768,1120];
 const st={vp:2,ex:1,op:0,bg:0,open:[false,true,false]};
 const prim={'neutral/0':'#ffffff','neutral/50':'#f4f5f8','neutral/200':'#e3e5ec','neutral/700':'#4a4760','neutral/900':'#3b3651','radius/12':'12px','radius/16':'16px','shadow/none':'none','shadow/md':'0 6px 24px rgba(40,40,80,.12)','transparent':'transparent'};
 const brand=[
- ['brand/primary',['#0b48a3','#00658f','#00796b']],
+ ['brand/primary',['#0b48a3','#00658f','#0071a8']],
  ['surface/subtle',['#eef3f9','#e8f2f7','#e6f3f1']],
  ['text/strong',['#3b3651','#33394a','#2f3b3a']],
 ];
