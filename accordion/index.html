@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Accordion variables and modes</title>
-<meta name="claude:search" content="An interactive explainer showing how one accordion component can switch between viewport, experience and brand themes using Figma variable collections and modes. Toggle the modes in a Figma-style panel and watch the live preview and the variable tables update. Includes how aliases resolve across collections, which properties stay variants, and setup steps.">
+<meta name="description" content="Proposed use of Figma variables and modes for the Nexus accordion component.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -30,8 +30,8 @@ header h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin-bottom:12px}
 header p{font-size:18px;opacity:.92;margin:0}
 </style>
 <header><div class="wrap">
-<h1>One accordion, three switches</h1>
-<p>Viewport, Experience and OpCo are separate variable collections. Each one is a switch you set on the frame, and the component itself carries only functional variants.</p>
+<h1>Accordion: Variables and modes</h1>
+<p>This model demonstrates how we could use variables and modes to support different viewports, experiences (Public and Account), and OpCos within a single accordion component.</p>
 </div></header>
 
 <style>
@@ -73,13 +73,13 @@ header p{font-size:18px;opacity:.92;margin:0}
   </div>
   <aside class="side" aria-label="Variable modes panel">
     <h3>Appearance → Variable modes</h3>
-    <p class="sub">What a designer sets on the page or top frame in Figma. Everything inside inherits it.</p>
+    <p class="sub">Designers set these modes at the page or frame level in Figma. Nested frames and components inherit them unless overridden.</p>
     <div class="grp"><span><i style="background:#0ea5a5"></i>Viewport</span><div class="seg" data-k="vp"></div></div>
     <div class="grp"><span><i style="background:#8a5cf6"></i>Experience</span><div class="seg" data-k="ex"></div></div>
     <div class="grp"><span><i style="background:#e0662b"></i>Brand (OpCo)</span><div class="seg" data-k="op"></div></div>
     <div class="hr">Component properties (set per instance)</div>
     <div class="grp"><span>Background</span><div class="seg" data-k="bg"></div></div>
-    <p class="note">Click an accordion header to toggle State. Brand colors are placeholders; swap in the real OpCo values.</p>
+    <p class="note">Select an accordion header to expand or collapse it. The variable names, values and content in this model are for demonstration purposes.</p>
   </aside>
 </div>
 
@@ -102,8 +102,8 @@ header p{font-size:18px;opacity:.92;margin:0}
 .on .res{color:inherit;opacity:.8}
 </style>
 <section><div class="wrap">
-<h2>The four collections behind it</h2>
-<p>The highlighted column is the active mode. Experience doesn't store raw values. It <strong>aliases</strong> into Viewport and Brand, which is how three axes combine without a collection of 18 modes.</p>
+<h2>Proposed variable collections</h2>
+<p>The highlighted columns indicate the selected modes. Experience variables reference (alias) variables in the Viewport, Brand and Primitives collections. This allows us to support 18 combinations without defining 18 separate modes.</p>
 <div class="cols" id="cols"></div>
 </div></section>
 
@@ -117,8 +117,8 @@ header p{font-size:18px;opacity:.92;margin:0}
 .fin{font-weight:800;font-size:16px;color:var(--ink)}
 </style>
 <section><div class="wrap">
-<h2>How one value resolves</h2>
-<p>Follow a property from the component layer down to the raw value. Change a mode above, and only the step owned by that collection changes.</p>
+<h2>How variable aliases work</h2>
+<p>These examples show which variables are applied to the component and how their values are determined by the selected modes.</p>
 <div class="chain" id="chain"></div>
 </div></section>
 
@@ -134,15 +134,15 @@ header p{font-size:18px;opacity:.92;margin:0}
 .box h3{font-size:16px;margin-bottom:8px}.box ul{margin:0;padding-left:18px;font-size:15px}.box li{margin:4px 0}
 </style>
 <section><div class="wrap">
-<h2>Variants shrink from 72 to 4</h2>
-<p>The rule for the audit: if a property changes <em>where</em> the component lives, it's a mode. If it changes <em>what this instance</em> is doing, it stays a variant.</p>
+<h2>Reducing variant combinations</h2>
+<p>We can use modes for shared visual differences across OpCos, experiences and viewports, and keep instance-specific properties on the component. The comparison below illustrates the reduction in possible combinations, not the total number of variants in the library. State and Background are properties of different nested components.</p>
 <div class="math">
-  <div class="bar"><span>Variants for everything</span><div class="track"><div class="fill" style="width:100%;background:#b4473a">3 OpCo × 2 Exp × 3 Viewport × 2 State × 2 BG = 72</div></div></div>
-  <div class="bar"><span>Modes + variants</span><div class="track"><div class="fill" style="width:9%;min-width:190px;background:#0b48a3">2 State × 2 BG = 4</div></div></div>
+  <div class="bar"><span>Variants only</span><div class="track"><div class="fill" style="width:100%;background:#b4473a">3 OpCos × 2 Exp × 3 Viewports × 2 States × 2 BG = 72</div></div></div>
+  <div class="bar"><span>Modes + variants</span><div class="track"><div class="fill" style="width:9%;min-width:190px;background:#0b48a3">2 states × 2 backgrounds = 4</div></div></div>
 </div>
 <div class="split">
-  <div class="box"><h3>Becomes a mode (set on the frame)</h3><ul><li>OpCo → Brand collection</li><li>Public vs. account → Experience collection</li><li>Mobile, tablet, desktop → Viewport collection</li></ul></div>
-  <div class="box"><h3>Stays on the component</h3><ul><li><strong>State:</strong> Collapsed, Expanded (on Accordion item)</li><li><strong>Background:</strong> White, Gray (on Accordion group)</li><li><strong>Group title:</strong> boolean show/hide</li><li><strong>Items:</strong> 2–8, built as nested instances</li></ul></div>
+  <div class="box"><h3>Managed through modes</h3><ul><li>OpCo → Brand collection</li><li>Public and Account → Experience collection</li><li>Mobile, tablet, desktop → Viewport collection</li></ul></div>
+  <div class="box"><h3>Managed on the component</h3><ul><li><strong>State:</strong> Collapsed, Expanded (on Accordion item)</li><li><strong>Background:</strong> White, Gray (on Accordion group)</li><li><strong>Group title:</strong> Boolean property (show/hide)</li><li><strong>Items:</strong> 2–8 nested instances</li></ul></div>
 </div>
 </div></section>
 
@@ -156,16 +156,16 @@ ol.steps p{margin:2px 0 0;color:var(--mute);font-size:15px}
 .tip p{max-width:none;margin:0}
 </style>
 <section><div class="wrap">
-<h2>Setting it up in Figma</h2>
+<h2>Proposed Figma setup</h2>
 <ol class="steps">
-<li><div><strong>Create four collections in the Foundations + Components file</strong><p>Primitives (one mode, hidden from publishing), Brand (PA, KY, RI), Viewport (Mobile, Tablet, Desktop), Experience (Public, Account).</p></div></li>
-<li><div><strong>Point Experience at the other collections, not at raw values</strong><p>For example, <code>accordion/title/size</code> aliases to <code>type/heading-md</code> in Public and <code>type/heading-lg</code> in Account. Viewport decides the pixel value.</p></div></li>
-<li><div><strong>Bind every layer property to a semantic variable</strong><p>Fill, stroke, radius, padding, gap, font size and line height. Never bind a component directly to a primitive.</p></div></li>
-<li><div><strong>Rebuild with functional variants only</strong><p>Accordion item: State. Accordion group: Background, Show group title, nested items. Match names and props to Kevin's code component.</p></div></li>
-<li><div><strong>Designers set modes once per page or frame</strong><p>In the Appearance section, apply a mode for each collection. Nested frames and instances inherit it unless they're overridden.</p></div></li>
-<li><div><strong>Still draw the frame at the right width</strong><p>The Viewport mode changes token values but doesn't resize anything. A mobile screen is a 375 px frame set to Viewport: Mobile.</p></div></li>
+<li><div><strong>Define four variable collections</strong><p>Primitives (one mode, hidden from publishing), Brand (PA, KY, RI), Viewport (Mobile, Tablet, Desktop), Experience (Public, Account).</p></div></li>
+<li><div><strong>Reference other collections from Experience</strong><p>For example, <code>accordion/title/size</code> aliases to <code>type/heading-md</code> in Public and <code>type/heading-lg</code> in Account. The selected Viewport mode determines the font size.</p></div></li>
+<li><div><strong>Apply semantic variables to component properties</strong><p>Use semantic variables for supported visual properties such as fill, stroke, corner radius, spacing and typography. Avoid applying primitive values directly to component layers.</p></div></li>
+<li><div><strong>Retain instance-specific component properties</strong><p>Accordion item: State. Accordion group: Background, Show group title and nested items. Work with Kevin to align component and property names with the code component.</p></div></li>
+<li><div><strong>Apply modes at the page or frame level</strong><p>Select a mode for each collection in the Appearance section. Nested frames and instances inherit the selections unless a mode is overridden.</p></div></li>
+<li><div><strong>Set the frame size for the selected viewport</strong><p>Selecting a Viewport mode updates variable values but does not resize the frame. For example, a 375 px mobile frame would use the Mobile mode.</p></div></li>
 </ol>
-<div class="tip"><p><strong>Code mapping for Kevin:</strong> Brand → a <code>data-opco</code> theme attribute, Experience → a <code>data-experience</code> attribute, Viewport → media queries at your breakpoints. Each Figma collection becomes one layer of CSS custom properties. Also check your plan's modes-per-collection limit: keeping the axes in separate collections keeps each one small.</p></div>
+<div class="tip"><p><strong>Development considerations:</strong> Review how these collections could map to the existing code with Kevin. One option is to use <code>data-opco</code> and <code>data-experience</code> attributes for Brand and Experience, media queries for Viewport, and CSS custom properties for the variable values. Confirm the number of modes supported per collection in our Figma plan.</p></div>
 </div></section>
 
 <script>
@@ -211,9 +211,9 @@ const res=n=>V[n]?V[n][st.vp]+'px':B[n]?B[n][st.op]:E[n]?res(E[n][st.ex]):prim[n
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const isCol=v=>/^#|^transparent/.test(v);
 const items=[
- {t:'Billing management options',b:'<p>Choose paperless billing, set a due date that works for you, or enroll in budget billing to keep monthly amounts predictable.</p>'},
- {t:'Flexible payment options',b:'<span class="tag">A little more time</span><p><strong>14-Day Payment Extension</strong></p><p>Need a little more time? You may be eligible to extend your due date by 14 days and avoid late payment fees.</p><p><a href="#" onclick="return false">Request a 14-Day Extension ›</a></p>'},
- {t:'What happens if I miss a payment?',b:'<p>Contact us before your due date and we can walk through the options available on your account.</p>'},
+ {t:'Billing options',b:'<p>Explore paperless billing, payment due date options and budget billing.</p>'},
+ {t:'Flexible payment options',b:'<span class="tag">A little more time</span><p><strong>14-Day Payment Extension</strong></p><p>You may be eligible for a 14-day payment extension.</p><p><a href="#" onclick="return false">Request a 14-Day Extension ›</a></p>'},
+ {t:'What happens if I miss a payment?',b:'<p>Contact us to discuss available payment options.</p>'},
 ];
 const segs=document.querySelectorAll('.seg');
 const lists={vp:VP,ex:EX,op:OP,bg:BG};
@@ -242,16 +242,16 @@ function tables(){
  const sw=x=>`<i class="sw" style="background:${x}"></i>${x}`;
  const ex=x=>{const k=kind(x);let r;const sv={vp:st.vp,op:st.op};r=V[x]?V[x][st.vp]+'px':B[x]?B[x][st.op]:prim[x];return `<span class="al ${k==='vp'?'vp':k==='br'?'br':''}">${esc(x)}</span><span class="res">${isCol(r)?`<i class="sw" style="background:${r}"></i>`:''}${esc(r)}</span>`};
  document.getElementById('cols').innerHTML=
-  tbl('Experience','aliases only',EX,st.ex,exT,ex)+
-  tbl('Viewport','sizes + spacing',VP,st.vp,vpT,x=>x+'px')+
-  tbl('Brand','OpCo color roles',OP,st.op,brand,sw)+
+  tbl('Experience','Semantic aliases',EX,st.ex,exT,ex)+
+  tbl('Viewport','Size and spacing',VP,st.vp,vpT,x=>x+'px')+
+  tbl('Brand','OpCo colors',OP,st.op,brand,sw)+
   tbl('Primitives','1 mode · not published',['Value'],0,Object.entries(prim).map(([k,v])=>[k,[v]]),x=>isCol(x)?sw(x):esc(x));
 }
 function chain(){
  const rows=[['Item title · font size','accordion/title/size'],['Item title · color','accordion/title/color'],['Open panel · background','accordion/panel/bg'],['Item · horizontal padding','accordion/inset-x']];
  const own={vp:'Viewport: '+VP[st.vp],br:'Brand: '+OP[st.op],pr:'Primitive'};
  document.getElementById('chain').innerHTML=rows.map(([lab,n])=>{const a=E[n][st.ex],k=kind(a),r=res(n);
-  return `<div class="row"><b>${lab}</b><span class="step">Component binds<code>${n}</code></span><span class="arr">→</span><span class="step">Experience: ${EX[st.ex]}<code>${a}</code></span><span class="arr">→</span><span class="step">${own[k]}<span class="fin">${isCol(r)?`<i class="sw" style="background:${r}"></i>`:''}${esc(r)}</span></span></div>`}).join('');
+  return `<div class="row"><b>${lab}</b><span class="step">Component variable<code>${n}</code></span><span class="arr">→</span><span class="step">Experience: ${EX[st.ex]}<code>${a}</code></span><span class="arr">→</span><span class="step">${own[k]}<span class="fin">${isCol(r)?`<i class="sw" style="background:${r}"></i>`:''}${esc(r)}</span></span></div>`}).join('');
 }
 const ro=new ResizeObserver(fit);ro.observe(stage);
 draw();
